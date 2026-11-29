@@ -4,6 +4,7 @@ import React from 'react'
 
 import type { Footer as FooterType } from '@/payload-types'
 
+import { CookieSettingsButton } from '@/components/Consent/CookieSettingsButton'
 import { CMSLink } from '@/components/Link'
 import { Logo } from '@/components/Logo/Logo'
 
@@ -64,13 +65,12 @@ export async function Footer() {
 
         <div className="mt-12 flex flex-col gap-3 border-t border-[#38383a] pt-6 text-sm text-[#9a9aa0] md:flex-row md:items-center md:justify-between">
           <p>{data?.legalText || '© Printribe. All rights reserved.'}</p>
-          {legalLinks.length > 0 && (
-            <nav className="flex gap-5">
-              {legalLinks.map(({ link }, i) => (
-                <CMSLink key={i} {...link} className="hover:text-white" />
-              ))}
-            </nav>
-          )}
+          <nav className="flex flex-wrap gap-x-5 gap-y-1">
+            {legalLinks.map(({ link }, i) => (
+              <CMSLink key={i} {...link} className="hover:text-white" />
+            ))}
+            <CookieSettingsButton />
+          </nav>
         </div>
       </div>
     </footer>

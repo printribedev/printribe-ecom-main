@@ -6,7 +6,7 @@ const ul = (...items: string[]) => ({ type: 'ul' as const, items })
 
 export const privacy: LegalDoc = {
   title: 'Privacy Policy',
-  updated: '19 November 2026',
+  updated: '29 November 2026',
   intro:
     'At Printribe, your privacy matters. This Privacy Policy outlines how we collect, use, and safeguard your data when you interact with our website, services, and products. By using our platform, you consent to the practices described in this policy.',
   sections: [
@@ -16,11 +16,11 @@ export const privacy: LegalDoc = {
         p('We may collect the following types of information:'),
         h3('1.1. Personal Information'),
         ul('Name, email, phone number', 'Shipping/billing address and GST details', 'Order details', 'Any files or designs you upload'),
-        p('We also collect technical data via cookies (browser type, IP address, pages visited) to improve your experience.'),
+        p('If you accept analytics cookies, we also collect technical data (browser type, IP address, pages visited) to improve your experience. See section 5.'),
         h3('1.2. Usage Data'),
         ul(
           'IP address, browser type, operating system, and device information.',
-          'Details about how you interact with our website (e.g., pages visited, features used, session duration).',
+          'Details about how you interact with our website (e.g., pages visited, features used, session duration), collected through the analytics tools described in section 5.',
         ),
         h3('1.3. Data You Provide'),
         ul('Any content, queries, or files you share for order purposes.', 'Feedback or survey responses submitted through our platform.'),
@@ -43,7 +43,7 @@ export const privacy: LegalDoc = {
       blocks: [
         p('We value your privacy and only share your information under the following circumstances:'),
         ul(
-          'With trusted third-party service providers (e.g., payment processors, GST filing) for operational purposes.',
+          'With trusted third-party service providers (e.g., payment processors, GST filing, website hosting and analytics providers) for operational purposes.',
           'To comply with legal requirements or respond to lawful requests from public authorities.',
           'In the event of a business transfer, such as a merger, acquisition, or sale of assets.',
         ),
@@ -57,11 +57,26 @@ export const privacy: LegalDoc = {
       ],
     },
     {
-      heading: '5. Cookies and Tracking Technologies',
+      heading: '5. Cookies, Analytics and Your Consent',
       blocks: [
-        p('Our website uses cookies and similar technologies to:'),
-        ul('Enhance your browsing experience.', 'Analyze traffic and usage patterns.', 'Keep the website secure and working properly.'),
-        p('You can manage or disable cookies through your browser settings.'),
+        p('Our website uses cookies and similar technologies. They fall into two groups:'),
+        h3('5.1. Essential (always on)'),
+        p('These keep the website working: for example keeping you signed in to your account, carrying your order through checkout, keeping the site secure, and remembering your cookie choice. The website cannot work properly without them, so they do not need your consent.'),
+        h3('5.2. Analytics (only if you accept)'),
+        p('If you press Accept on our cookie banner, we load the following tools to understand how the website is used and to improve it:'),
+        ul(
+          'Google Analytics (Google LLC): counts visitors and shows which pages are used, using cookies such as _ga. We ask it to shorten visitor IP addresses.',
+          'Microsoft Clarity (Microsoft Corporation): shows heatmaps and anonymised recordings of how visitors move around a page, using cookies such as _clck and _clsk. It hides what you type into forms.',
+        ),
+        p('We do not load these tools on pages that contain your orders, account or checkout details, or on private design links. We do not use advertising or marketing cookies.'),
+        p('We also use Vercel Web Analytics, which counts page visits without using cookies and without identifying you.'),
+        h3('5.3. Your choice'),
+        ul(
+          'If you press Reject, the analytics tools above are not loaded and no analytics cookies are set.',
+          'You can change your choice at any time using "Cookie settings" at the bottom of every page. Withdrawing your consent is as easy as giving it.',
+          'Your choice is stored in your own browser. You can also block or delete cookies in your browser settings, but parts of the website may then stop working.',
+        ),
+        p('Google and Microsoft may process this data on servers outside India. Their own privacy policies describe how they handle it.'),
       ],
     },
     {

@@ -53,12 +53,12 @@ const nextConfig: NextConfig = {
     // Content-Security-Policy: what the browser may load. Razorpay and Cloudflare R2 are allowed because checkout and uploads need them.
     const csp = [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' https://checkout.razorpay.com https://*.razorpay.com",
+      "script-src 'self' 'unsafe-inline' https://checkout.razorpay.com https://*.razorpay.com https://www.googletagmanager.com https://*.clarity.ms",
       "style-src 'self' 'unsafe-inline' https://api.fontshare.com",
       "font-src 'self' data: https://cdn.fontshare.com",
       "img-src 'self' data: blob: https:",
       "media-src 'self' blob: https:",
-      "connect-src 'self' blob: data: https://*.r2.cloudflarestorage.com https://*.r2.dev https://*.razorpay.com https://lumberjack.razorpay.com",
+      "connect-src 'self' blob: data: https://*.r2.cloudflarestorage.com https://*.r2.dev https://*.razorpay.com https://lumberjack.razorpay.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.clarity.ms https://c.bing.com",
       "frame-src 'self' https://*.razorpay.com",
       "frame-ancestors 'self'",
       "object-src 'none'",

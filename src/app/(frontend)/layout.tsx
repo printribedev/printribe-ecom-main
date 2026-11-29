@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 
+import { Analytics } from '@vercel/analytics/next'
+import { ConsentManager } from '@/components/Consent/ConsentManager'
 import { cn } from '@/utilities/ui'
 import { Inter } from 'next/font/google'
 import React from 'react'
@@ -37,6 +39,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <Footer />
           <HelpButton />
         </Providers>
+        {/* Visitor counts, shown in the Vercel dashboard under Analytics. Needs Web Analytics switched on for the project there. */}
+        <ConsentManager />
+        <Analytics />
       </body>
     </html>
   )
