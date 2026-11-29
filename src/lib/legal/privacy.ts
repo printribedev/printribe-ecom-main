@@ -43,7 +43,7 @@ export const privacy: LegalDoc = {
       blocks: [
         p('We value your privacy and only share your information under the following circumstances:'),
         ul(
-          'With trusted service providers who help us run the website and fulfil your order. These are Razorpay (online payments), Cloudflare (storing uploaded files and designs), Supabase (our database), Vercel (website hosting and cookie-free visit counts), Resend (sending emails), and courier and delivery partners (to deliver your order). We also use GST filing services. Each receives only what it needs for its job.',
+          'With trusted service providers who help us run the website and fulfil your order, such as payment processors, hosting and data storage providers, email services, GST filing services, and courier and delivery partners. Each receives only what it needs for its job.',
           'To comply with legal requirements or respond to lawful requests from public authorities.',
           'In the event of a business transfer, such as a merger, acquisition, or sale of assets.',
         ),
@@ -63,20 +63,21 @@ export const privacy: LegalDoc = {
         h3('5.1. Essential (always on)'),
         p('These keep the website working: for example keeping you signed in to your account, carrying your order through checkout, keeping the site secure, and remembering your cookie choice. The website cannot work properly without them, so they do not need your consent.'),
         h3('5.2. Analytics (only if you accept)'),
-        p('If you press Accept on our cookie banner, we load the following tools to understand how the website is used and to improve it:'),
+        p('If you press Accept on our cookie banner, we load analytics tools from trusted third-party providers. They help us understand how the website is used and improve it. They:'),
         ul(
-          'Google Analytics (Google LLC): counts visitors and shows which pages are used, using cookies such as _ga. We ask it to shorten visitor IP addresses.',
-          'Microsoft Clarity (Microsoft Corporation): shows heatmaps and anonymised recordings of how visitors move around a page, using cookies such as _clck and _clsk. It hides what you type into forms.',
+          'Count visitors and show which pages are used.',
+          'Show heatmaps and anonymised recordings of how visitors move around a page. What you type into forms is hidden.',
+          'Shorten visitor IP addresses where the tool allows it.',
         ),
         p('We do not load these tools on pages that contain your orders, account or checkout details, or on private design links. We do not use advertising or marketing cookies.'),
-        p('We also use Vercel Web Analytics, which counts page visits without using cookies and without identifying you.'),
+        p('We also use a simple visit counter that works without cookies and does not identify you.'),
         h3('5.3. Your choice'),
         ul(
           'If you press Reject, the analytics tools above are not loaded and no analytics cookies are set.',
           'You can change your choice at any time using "Cookie settings" at the bottom of every page. Withdrawing your consent is as easy as giving it.',
           'Your choice is stored in your own browser. You can also block or delete cookies in your browser settings, but parts of the website may then stop working.',
         ),
-        p('Google and Microsoft may process this data on servers outside India. Their own privacy policies describe how they handle it.'),
+        p('Our analytics providers may process this data on servers outside India. Their own privacy policies describe how they handle it.'),
       ],
     },
     {
@@ -86,7 +87,7 @@ export const privacy: LegalDoc = {
         ul(
           'Order records (invoices, payment confirmations, delivery details and the designs or files attached to an order): 6 years, because tax and accounting rules require us to keep them.',
           'Account details, enquiries and quote requests: until you ask us to delete them, unless the law requires us to keep something longer.',
-          'Analytics data (only if you accepted analytics cookies): kept by Google and Microsoft under their own settings.',
+          'Analytics data (only if you accepted analytics cookies): kept by our analytics providers under their own settings.',
         ),
         p('When we no longer need your information, we delete it or remove anything that identifies you.'),
       ],

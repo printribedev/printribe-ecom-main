@@ -33,11 +33,13 @@ async function run() {
     process.exit(0)
   }
   const current = ((layout[idx].sections || []) as any[]).map((x) => x.heading).join('|')
-  if (current === privacy.sections.map((x) => x.heading).join('|')) {
+  // Same headings as now: only replace if the page still has the earlier wording that named specific providers.
+  const namesProviders = /Google|Microsoft|Razorpay/.test(JSON.stringify(layout[idx].sections || []))
+  if (current === privacy.sections.map((x) => x.heading).join('|') && !namesProviders) {
     console.log('Privacy page already has the latest sections. Left as it is.')
     process.exit(0)
   }
-  if (!OLD_VERSIONS.includes(current)) {
+  if (!OLD_VERSIONS.includes(current) && !(current === privacy.sections.map((x) => x.heading).join('|') && namesProviders)) {
     console.log('Privacy page has been edited in the admin. Left as it is.')
     process.exit(0)
   }

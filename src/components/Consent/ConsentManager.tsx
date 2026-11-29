@@ -89,8 +89,8 @@ export function ConsentManager() {
         >
           <p className="font-heading text-lg text-ink">Cookies</p>
           <p className="mt-2 text-[15px] leading-relaxed text-body">
-            We use essential cookies to keep the site working. With your OK, we also use analytics cookies (Google Analytics and Microsoft
-            Clarity) to see how the site is used and improve it. You can change your choice any time from &quot;Cookie settings&quot; in the
+            We use essential cookies to keep the site working. With your OK, we also use analytics cookies to see how the site is used and
+            improve it. You can change your choice any time from &quot;Cookie settings&quot; in the
             footer. See our{' '}
             <Link href="/privacy" className="text-sky underline underline-offset-2">
               Privacy Policy
