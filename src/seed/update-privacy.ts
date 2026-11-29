@@ -1,6 +1,6 @@
 /**
  * Puts the updated Privacy Policy text (cookies, analytics and consent) into the admin page /privacy.
- * Safe to run: it only replaces the text if the page still has the OLD wording (last updated 19 November 2026).
+ * Safe to run: it only replaces the text if the page still has one of the earlier built-in versions (checked by its section headings).
  * If someone has already edited the page in the admin, it is left exactly as it is.
  * Run with:  npm run update:privacy        (uses the database in .env: local by default)
  * To run it on the LIVE site, put the live POSTGRES_URL in the environment for that one command.
@@ -12,7 +12,11 @@ import config from '../payload.config'
 import { privacy } from '../lib/legal/privacy'
 import { lexical } from './legal-lexical'
 
-const OLD_DATE = '19 November 2026'
+// Section headings of the earlier built-in versions. A page whose headings differ has been edited by hand and is never touched.
+const OLD_VERSIONS = [
+  ['1. Information We Collect','2. How We Use Your Information','3. How We Share Your Information','4. Data Security','5. Cookies and Tracking Technologies','6. Your Rights','7. Third-Party Links','8. Changes to This Privacy Policy'],
+  ['1. Information We Collect','2. How We Use Your Information','3. How We Share Your Information','4. Data Security','5. Cookies, Analytics and Your Consent','6. Your Rights','7. Third-Party Links','8. Changes to This Privacy Policy'],
+].map((h) => h.join('|'))
 
 async function run() {
   const payload = await getPayload({ config })
@@ -28,8 +32,13 @@ async function run() {
     console.log('Privacy page has no Text page block. Nothing changed.')
     process.exit(0)
   }
-  if (layout[idx].updated !== OLD_DATE) {
-    console.log(`Privacy page was already changed (last updated "${layout[idx].updated}"). Left as it is.`)
+  const current = ((layout[idx].sections || []) as any[]).map((x) => x.heading).join('|')
+  if (current === privacy.sections.map((x) => x.heading).join('|')) {
+    console.log('Privacy page already has the latest sections. Left as it is.')
+    process.exit(0)
+  }
+  if (!OLD_VERSIONS.includes(current)) {
+    console.log('Privacy page has been edited in the admin. Left as it is.')
     process.exit(0)
   }
   layout[idx] = {

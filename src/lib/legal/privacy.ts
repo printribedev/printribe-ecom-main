@@ -43,7 +43,7 @@ export const privacy: LegalDoc = {
       blocks: [
         p('We value your privacy and only share your information under the following circumstances:'),
         ul(
-          'With trusted third-party service providers (e.g., payment processors, GST filing, website hosting and analytics providers) for operational purposes.',
+          'With trusted service providers who help us run the website and fulfil your order. These are Razorpay (online payments), Cloudflare (storing uploaded files and designs), Supabase (our database), Vercel (website hosting and cookie-free visit counts), Resend (sending emails), and courier and delivery partners (to deliver your order). We also use GST filing services. Each receives only what it needs for its job.',
           'To comply with legal requirements or respond to lawful requests from public authorities.',
           'In the event of a business transfer, such as a merger, acquisition, or sale of assets.',
         ),
@@ -80,7 +80,19 @@ export const privacy: LegalDoc = {
       ],
     },
     {
-      heading: '6. Your Rights',
+      heading: '6. How Long We Keep Your Data',
+      blocks: [
+        p('We keep your information only as long as we need it for the reasons we collected it:'),
+        ul(
+          'Order records (invoices, payment confirmations, delivery details and the designs or files attached to an order): 6 years, because tax and accounting rules require us to keep them.',
+          'Account details, enquiries and quote requests: until you ask us to delete them, unless the law requires us to keep something longer.',
+          'Analytics data (only if you accepted analytics cookies): kept by Google and Microsoft under their own settings.',
+        ),
+        p('When we no longer need your information, we delete it or remove anything that identifies you.'),
+      ],
+    },
+    {
+      heading: '7. Your Rights',
       blocks: [
         p('Depending on your location, you may have the following rights regarding your data:'),
         ul(
@@ -88,18 +100,26 @@ export const privacy: LegalDoc = {
           'Correction: Update or correct inaccurate information.',
           'Deletion: Request the deletion of your data, subject to legal obligations.',
           'Opt-Out: Unsubscribe from marketing communications or data collection for certain purposes.',
+          'Withdraw consent: Change your cookie choice at any time with "Cookie settings" at the bottom of any page, or write to us to withdraw consent for anything else.',
         ),
         p('To exercise these rights, contact us at info@theprintribe.com.'),
       ],
     },
     {
-      heading: '7. Third-Party Links',
+      heading: '8. Complaints and Contact',
+      blocks: [
+        p('For any privacy question, data request or complaint, write to info@theprintribe.com. Please include your name and the email or phone number you used with us, so that we can find your records. We will look into it and reply to you.'),
+        p('If you are not satisfied with our reply, you may also complain to the Data Protection Board of India, where applicable law allows.'),
+      ],
+    },
+    {
+      heading: '9. Third-Party Links',
       blocks: [
         p('Our website may contain links to third-party websites or services. We are not responsible for their privacy practices, and we encourage you to review their policies before sharing your information.'),
       ],
     },
     {
-      heading: '8. Changes to This Privacy Policy',
+      heading: '10. Changes to This Privacy Policy',
       blocks: [
         p('We may update this Privacy Policy periodically. Any changes will be posted on this page with a new effective date. Continued use of our services after changes are made indicates your acceptance of the updated policy.'),
       ],
