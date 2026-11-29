@@ -26,8 +26,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           href="https://api.fontshare.com/v2/css?f[]=general-sans@500,600&display=swap"
           rel="stylesheet"
         />
-        <link href="/favicon.ico" rel="icon" sizes="32x32" />
-        <link href="/favicon.svg" rel="icon" type="image/svg+xml" />
+        <link href="/favicon.ico" rel="icon" sizes="16x16 32x32 48x48" />
+        <link href="/icon.png" rel="icon" type="image/png" sizes="512x512" />
+        <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180" />
       </head>
       <body>
         <Providers>
