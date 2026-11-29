@@ -3323,6 +3323,16 @@ export interface ContactSetting {
    * Shown as "We reply ___" under the enquiry form. Only promise what your team can keep.
    */
   replyTime?: string | null;
+  /**
+   * Shown at the bottom of the Contact page, in this order. Drag to reorder. If you delete every question, the built-in answers are shown instead.
+   */
+  faq?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -3445,6 +3455,13 @@ export interface ContactSettingsSelect<T extends boolean = true> {
   hours?: T;
   location?: T;
   replyTime?: T;
+  faq?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

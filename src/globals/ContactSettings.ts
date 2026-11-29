@@ -25,5 +25,18 @@ export const ContactSettings: GlobalConfig = {
       defaultValue: 'within 24 hours',
       admin: { description: 'Shown as "We reply ___" under the enquiry form. Only promise what your team can keep.' },
     },
+    {
+      name: 'faq',
+      label: 'Frequently asked questions',
+      type: 'array',
+      admin: {
+        initCollapsed: true,
+        description: 'Shown at the bottom of the Contact page, in this order. Drag to reorder. If you delete every question, the built-in answers are shown instead.',
+      },
+      fields: [
+        { name: 'question', type: 'text', required: true },
+        { name: 'answer', type: 'textarea', required: true },
+      ],
+    },
   ],
 }

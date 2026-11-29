@@ -31,6 +31,8 @@ export default async function ContactPage({ searchParams }: Args) {
   const whatsapp = settings.whatsapp ? digits(settings.whatsapp) : ''
   const phone = settings.phone || ''
   const replyTime = settings.replyTime || 'soon'
+  // Questions come from the admin (Contact details). If none are saved there, the built-in answers are used.
+  const faq = settings.faq?.length ? settings.faq.map((f) => ({ q: f.question, a: f.answer })) : FAQ
 
   return (
     <div className="container py-12 pb-24">
@@ -122,7 +124,7 @@ export default async function ContactPage({ searchParams }: Args) {
       <section className="mt-20 max-w-3xl">
         <h2 className="font-heading text-[clamp(26px,3.4vw,36px)]">Frequently asked questions</h2>
         <div className="mt-6 divide-y divide-border border-y border-border">
-          {FAQ.map((item) => (
+          {faq.map((item) => (
             <details key={item.q} className="group py-4">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[18px] font-medium">
                 {item.q}

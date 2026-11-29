@@ -7,6 +7,7 @@ import * as migration_20261125_144105_studio_checkout from './20261125_144105_st
 import * as migration_20261125_193254_contact_page from './20261125_193254_contact_page';
 import * as migration_20261125_200308_bulk_and_quote from './20261125_200308_bulk_and_quote';
 import * as migration_20261126_225915_text_page from './20261126_225915_text_page';
+import * as migration_20261129_160239_contact_faq from './20261129_160239_contact_faq';
 
 export const migrations = [
   {
@@ -52,6 +53,11 @@ export const migrations = [
   {
     up: migration_20261126_225915_text_page.up,
     down: migration_20261126_225915_text_page.down,
-    name: '20261126_225915_text_page'
+    name: '20261126_225915_text_page',
+  },
+  {
+    up: migration_20261129_160239_contact_faq.up,
+    down: migration_20261129_160239_contact_faq.down,
+    name: '20261129_160239_contact_faq'
   },
 ];
