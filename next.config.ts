@@ -23,7 +23,7 @@ const nextConfig: NextConfig = {
         pathname: '/api/media/file/**',
       },
     ],
-    qualities: [100],
+    qualities: [80],
     remotePatterns: [
       // Photos uploaded in the admin are stored on Cloudflare R2 (public address from R2_PUBLIC_URL, or any r2.dev address)
       { protocol: 'https' as const, hostname: '*.r2.dev' },

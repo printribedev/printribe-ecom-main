@@ -42,7 +42,7 @@ export const ProductCategories: CollectionConfig = {
       name: 'image',
       type: 'upload',
       relationTo: 'media',
-      admin: { description: 'Picture for the round tile at the top of the All products page.' },
+      admin: { description: 'Picture for the small tile at the top of the All products page. Best: square 1:1, 400×400. It is shown as a small rounded square, about 88 px.' },
     },
     {
       name: 'order',

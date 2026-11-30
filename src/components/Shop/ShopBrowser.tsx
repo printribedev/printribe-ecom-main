@@ -1,9 +1,11 @@
 'use client'
 
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 
 import type { ShopCategory, ShopProduct } from './types'
+import { OptImg } from '@/components/OptImg'
 
 const rupees = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN')
 
@@ -19,13 +21,14 @@ const ProductCard: React.FC<{ p: ShopProduct; onQuickAdd: (p: ShopProduct) => vo
     <div className="group w-[min(78vw,290px)] shrink-0 snap-start sm:w-[calc((100%-3rem)/4)] sm:min-w-[230px]">
       <div className="relative aspect-square overflow-hidden rounded-xl bg-[#F3F4F6]">
         {p.image ? (
-          <img src={p.image} alt={p.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+          <OptImg src={p.image} width={640} alt={p.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
         ) : (
           <div className="absolute inset-0 grid place-items-center text-sm text-muted-foreground">Photo coming</div>
         )}
         {p.hoverImage && (
-          <img
+          <OptImg
             src={p.hoverImage}
+            width={640}
             alt=""
             loading="lazy"
             className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
@@ -93,7 +96,7 @@ const Drawer: React.FC<{ p: ShopProduct | null; onClose: () => void }> = ({ p, o
         <div className="flex-1 overflow-y-auto px-6 py-6">
           <div className="flex gap-4">
             <div className="h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-[#F3F4F6]">
-              {p.image && <img src={p.image} alt="" className="h-full w-full object-cover" />}
+              {p.image && <OptImg src={p.image} width={256} alt="" className="h-full w-full object-cover" />}
             </div>
             <div className="min-w-0 flex-1">
               <div className="font-heading text-[17px]">{p.title}</div>
@@ -174,19 +177,31 @@ const Pill: React.FC<{
 
 /* ---------- Main ---------- */
 
-export const ShopBrowser: React.FC<{ categories: ShopCategory[]; products: ShopProduct[] }> = ({
+/** `scope` is set on a category page (/shop/apparel) or sub-category page (/shop/apparel/t-shirts). Without it, this is the All products page. */
+export type ShopScope = { categoryId: number; subId?: number | null }
+
+export const ShopBrowser: React.FC<{ categories: ShopCategory[]; products: ShopProduct[]; scope?: ShopScope }> = ({
   categories,
   products,
+  scope,
 }) => {
+  const router = useRouter()
   const [menu, setMenu] = useState<Menu>(null)
   const [priceFrom, setPriceFrom] = useState('')
   const [priceTo, setPriceTo] = useState('')
   const [maxDays, setMaxDays] = useState(0)
   const [colourPick, setColourPick] = useState<string[]>([])
   const [sort, setSort] = useState<Sort>('featured')
-  const [focus, setFocus] = useState<{ type: 'cat' | 'sub'; id: number } | null>(null)
   const [quick, setQuick] = useState<ShopProduct | null>(null)
   const barRef = useRef<HTMLDivElement>(null)
+
+  // Old links such as /shop#cat-accessories now open the category's own page
+  useEffect(() => {
+    if (scope) return
+    const m = window.location.hash.match(/^#cat-(.+)$/)
+    if (m && categories.some((c) => c.slug === m[1] && c.parentId == null)) router.replace(`/shop/${m[1]}`)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   // Close an open filter menu when the visitor clicks elsewhere
   useEffect(() => {
@@ -208,7 +223,7 @@ export const ShopBrowser: React.FC<{ categories: ShopCategory[]; products: ShopP
     [products],
   )
 
-  const filtersOn = !!(priceFrom || priceTo || maxDays || colourPick.length || sort !== 'featured' || focus)
+  const filtersOn = !!(priceFrom || priceTo || maxDays || colourPick.length || sort !== 'featured')
 
   const apply = (list: ShopProduct[]) => {
     const from = parseFloat(priceFrom)
@@ -232,7 +247,6 @@ export const ShopBrowser: React.FC<{ categories: ShopCategory[]; products: ShopP
     setMaxDays(0)
     setColourPick([])
     setSort('featured')
-    setFocus(null)
     setMenu(null)
   }
 
@@ -240,22 +254,49 @@ export const ShopBrowser: React.FC<{ categories: ShopCategory[]; products: ShopP
 
   // What to show: either a flat grid (filtered / focused) or the category sections
   const flat = useMemo(() => {
-    if (!filtersOn) return null
+    if (!scope && !filtersOn) return null
     let list = products
-    if (focus?.type === 'cat') list = list.filter((p) => p.categoryId === focus.id)
-    if (focus?.type === 'sub') list = list.filter((p) => p.subCategoryId === focus.id)
+    if (scope) list = list.filter((p) => p.categoryId === scope.categoryId)
+    if (scope?.subId) list = list.filter((p) => p.subCategoryId === scope.subId)
     return apply(list)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [products, filtersOn, focus, priceFrom, priceTo, maxDays, colourPick, sort])
+  }, [products, filtersOn, scope, priceFrom, priceTo, maxDays, colourPick, sort])
 
-  const focusTitle = focus ? categories.find((c) => c.id === focus.id)?.title : null
+  const scopeCat = scope ? categories.find((c) => c.id === scope.categoryId) : null
+  const scopeSub = scope?.subId ? categories.find((c) => c.id === scope.subId) : null
+  const scopeTitle = scopeSub?.title || scopeCat?.title || null
+  const scopeDescription = scopeSub?.description || scopeCat?.description || ''
 
   return (
     <>
       {/* Heading and filters */}
       <div className="container pt-12 pb-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <h1 className="font-heading text-[clamp(32px,5vw,52px)] leading-none text-ink">All products</h1>
+          <div>
+            {scope && scopeCat && (
+              <nav aria-label="Breadcrumb" className="mb-3 text-[14px] text-body">
+                <Link href="/shop" className="hover:text-ink hover:underline">
+                  All products
+                </Link>
+                <span aria-hidden> / </span>
+                {scopeSub ? (
+                  <>
+                    <Link href={`/shop/${scopeCat.slug}`} className="hover:text-ink hover:underline">
+                      {scopeCat.title}
+                    </Link>
+                    <span aria-hidden> / </span>
+                    <span className="text-ink">{scopeSub.title}</span>
+                  </>
+                ) : (
+                  <span className="text-ink">{scopeCat.title}</span>
+                )}
+              </nav>
+            )}
+            <h1 className="font-heading text-[clamp(32px,5vw,52px)] leading-none text-ink">
+              {scopeTitle ? `Custom ${scopeTitle}` : 'All products'}
+            </h1>
+            {scope && scopeDescription && <p className="mt-3 max-w-xl text-[16px] text-body">{scopeDescription}</p>}
+          </div>
           <div ref={barRef} className="flex flex-wrap items-center gap-2">
             <Pill label="Price" active={!!(priceFrom || priceTo)} open={menu === 'price'} onToggle={() => toggle('price')}>
               <div className="flex gap-3">
@@ -336,40 +377,64 @@ export const ShopBrowser: React.FC<{ categories: ShopCategory[]; products: ShopP
       </div>
 
       {/* Category tiles */}
-      {mains.length > 0 && (
+      {!scope && mains.length > 0 && (
         <div className="container">
           <div className="no-scrollbar flex gap-4 overflow-x-auto pb-2">
             {mains.map((c) => (
-              <a
+              <Link
                 key={c.id}
-                href={`#cat-${c.slug}`}
-                onClick={() => setFocus(null)}
+                href={`/shop/${c.slug}`}
                 className="flex w-[88px] shrink-0 flex-col items-center gap-2 text-center text-[13px] text-ink"
               >
                 <span className="grid h-[88px] w-[88px] place-items-center overflow-hidden rounded-xl bg-[#F3F4F6]">
                   {c.image ? (
-                    <img src={c.image} alt="" className="h-full w-full object-cover" />
+                    <OptImg src={c.image} width={256} alt="" className="h-full w-full object-cover" />
                   ) : (
                     <span className="text-xs text-muted-foreground">Photo</span>
                   )}
                 </span>
                 {c.title}
-              </a>
+              </Link>
             ))}
           </div>
         </div>
       )}
 
-      {/* Filtered or focused view: one grid */}
+      {/* Sub-category links on a category page */}
+      {scope && scopeCat && subsOf(scopeCat.id).length > 0 && (
+        <div className="container">
+          <div className="flex flex-wrap items-center gap-2 pb-2">
+            <Link
+              href={`/shop/${scopeCat.slug}`}
+              className={`rounded-full border px-4 py-1.5 text-[14px] ${!scopeSub ? 'border-ink bg-ink text-white' : 'border-border bg-white text-ink hover:border-ink/40'}`}
+            >
+              All {scopeCat.title}
+            </Link>
+            {subsOf(scopeCat.id).map((sc) => (
+              <Link
+                key={sc.id}
+                href={`/shop/${scopeCat.slug}/${sc.slug}`}
+                className={`rounded-full border px-4 py-1.5 text-[14px] ${scopeSub?.id === sc.id ? 'border-ink bg-ink text-white' : 'border-border bg-white text-ink hover:border-ink/40'}`}
+              >
+                {sc.title}
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Filtered or category view: one grid */}
       {flat && (
         <section className="container py-10">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-            <h2 className="font-heading text-[clamp(24px,3vw,32px)]">{focusTitle || 'Results'}</h2>
+            {scope ? <span /> : <h2 className="font-heading text-[clamp(24px,3vw,32px)]">Results</h2>}
             <div className="flex items-center gap-4 text-[15px] text-body">
               {flat.length} {flat.length === 1 ? 'product' : 'products'}
-              <button type="button" onClick={clearAll} className="underline">
-                Clear all
-              </button>
+              {filtersOn && (
+                <button type="button" onClick={clearAll} className="underline">
+                  Clear all
+                </button>
+              )}
             </div>
           </div>
           {flat.length === 0 ? (
@@ -394,23 +459,18 @@ export const ShopBrowser: React.FC<{ categories: ShopCategory[]; products: ShopP
               <h2 className="font-heading text-[clamp(26px,3.4vw,36px)]">{c.title}</h2>
               {c.description && <p className="mt-2 max-w-xl text-[15px] text-body">{c.description}</p>}
               <div className="mt-4 flex flex-wrap items-center gap-2">
-                {subsOf(c.id).map((s) => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    onClick={() => setFocus({ type: 'sub', id: s.id })}
+                {subsOf(c.id).map((sc) => (
+                  <Link
+                    key={sc.id}
+                    href={`/shop/${c.slug}/${sc.slug}`}
                     className="rounded-full border border-border bg-white px-4 py-1.5 text-[14px] text-ink hover:border-ink/40"
                   >
-                    {s.title}
-                  </button>
+                    {sc.title}
+                  </Link>
                 ))}
-                <button
-                  type="button"
-                  onClick={() => setFocus({ type: 'cat', id: c.id })}
-                  className="px-2 text-[14px] text-ink underline"
-                >
+                <Link href={`/shop/${c.slug}`} className="px-2 text-[14px] text-ink underline">
                   See all →
-                </button>
+                </Link>
               </div>
               <div className="no-scrollbar mt-6 flex snap-x gap-5 overflow-x-auto pb-2">
                 {items.map((p) => (

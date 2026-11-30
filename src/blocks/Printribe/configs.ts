@@ -53,7 +53,7 @@ export const MerchHero: Block = {
       name: 'background',
       type: 'upload',
       relationTo: 'media',
-      admin: { description: 'A video or photo of your printing floor. Leave empty to show the plain dark banner.' },
+      admin: { description: 'A video or photo of your printing floor. Leave empty to show the plain dark banner. Best: landscape 16:9, 1920×1080. It fills the full width and about 90% of the screen height on desktop, so a thin strip at the top and bottom can be trimmed. Keep the main action in the middle. Phones show the middle part only. Video: MP4 under 10 MB, no sound.' },
     },
     {
       name: 'proofStrip',
@@ -81,7 +81,7 @@ export const LogoStrip: Block = {
       admin: { initCollapsed: true },
       fields: [
         { name: 'name', type: 'text', required: true, admin: { description: 'Shown if there is no logo image' } },
-        { name: 'logo', type: 'upload', relationTo: 'media' },
+        { name: 'logo', type: 'upload', relationTo: 'media', admin: { description: 'Best: a wide logo about 560×160 (3.5:1) with a transparent background (PNG or WebP). It is shown 40 px tall, at most 140 px wide, and never cropped.' } },
         { name: 'url', type: 'text' },
       ],
     },
@@ -106,7 +106,12 @@ export const CategoryTiles: Block = {
         { name: 'kicker', type: 'text', defaultValue: 'Custom' },
         { name: 'title', type: 'text', required: true },
         { name: 'url', type: 'text', required: true },
-        { name: 'image', type: 'upload', relationTo: 'media' },
+        {
+          name: 'image',
+          type: 'upload',
+          relationTo: 'media',
+          admin: { description: 'Best: with 2 tiles, landscape 4:3 (1600×1200). With 3 or more tiles, portrait 4:5 (1200×1500). Keep the bottom-left corner calm, because the title and links are written there.' },
+        },
         {
           name: 'links',
           type: 'array',
@@ -131,7 +136,7 @@ export const StudioTeaser: Block = {
     { name: 'heading', type: 'text', required: true, defaultValue: 'Design Studio' },
     { name: 'body', type: 'textarea' },
     { name: 'buttonLabel', type: 'text', defaultValue: 'Start designing' },
-    { name: 'image', type: 'upload', relationTo: 'media', admin: { description: 'Optional picture of the studio or a product' } },
+    { name: 'image', type: 'upload', relationTo: 'media', admin: { description: 'Optional picture of the studio or a product. Best: square 1:1, 1200×1200. It is shown in a square box, so a non-square picture gets its edges trimmed.' } },
   ],
 }
 
@@ -183,7 +188,7 @@ export const Reviews: Block = {
         { name: 'name', type: 'text', required: true },
         { name: 'role', type: 'text' },
         { name: 'company', type: 'text' },
-        { name: 'photo', type: 'upload', relationTo: 'media' },
+        { name: 'photo', type: 'upload', relationTo: 'media', admin: { description: 'Best: square 1:1, 200×200, face in the middle. It is shown as a small circle.' } },
       ],
     },
   ],

@@ -80,6 +80,9 @@ export const Posts: CollectionConfig<'posts'> = {
               name: 'heroImage',
               type: 'upload',
               relationTo: 'media',
+              admin: {
+                description: 'Best: landscape 16:9, 1920×1080. The blog card shows it as 16:10 and the article header as a wide banner, so the edges can be trimmed. Keep the subject in the middle.',
+              },
             },
             {
               name: 'content',

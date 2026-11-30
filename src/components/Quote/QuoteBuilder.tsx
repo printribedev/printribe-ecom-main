@@ -5,6 +5,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react'
 
 import { clearBasket, getBasket, setBasket, type BasketItem } from '@/lib/quote/basket'
 import { validateEmail, validateName, validatePhone } from '@/lib/shop/validation'
+import { OptImg } from '@/components/OptImg'
 
 type Line =
   | { ok: false; key: string; error: string }
@@ -233,7 +234,7 @@ export const QuoteBuilder: React.FC<{ replyTime: string; prefill?: { name?: stri
                     <div className="h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-[#F3F4F6]">
                       {line && line.ok && line.image && (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img src={line.image} alt="" className="h-full w-full object-contain" />
+                        <OptImg src={line.image} width={256} alt="" className="h-full w-full object-contain" />
                       )}
                     </div>
                     <div className="min-w-0 flex-1">

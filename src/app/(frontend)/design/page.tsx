@@ -5,6 +5,7 @@ import { getPayload } from 'payload'
 import React from 'react'
 
 import type { Media, ProductCategory } from '@/payload-types'
+import { OptImg } from '@/components/OptImg'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
@@ -74,7 +75,7 @@ export default async function DesignHubPage() {
                       <div className="relative aspect-square overflow-hidden rounded-xl bg-[#F3F4F6]">
                         {img?.url ? (
                           // eslint-disable-next-line @next/next/no-img-element
-                          <img src={img.url} alt={p.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+                          <OptImg src={img.url} width={640} alt={p.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
                         ) : (
                           <div className="absolute inset-0 grid place-items-center text-sm text-muted-foreground">Photo coming</div>
                         )}

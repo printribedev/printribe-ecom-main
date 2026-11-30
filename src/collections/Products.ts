@@ -84,7 +84,7 @@ export const Products: CollectionConfig = {
     {
       name: 'images',
       type: 'array',
-      admin: { description: 'The first picture is the main one. The second shows when someone hovers over the card.' },
+      admin: { description: 'The first picture is the main one. The second shows when someone hovers over the card. Best: square 1:1, 1200×1200, JPG or WebP, with the product centred and some space around it. Every picture is shown as a square, so a non-square photo gets its edges trimmed.' },
       fields: [{ name: 'image', type: 'upload', relationTo: 'media', required: true }],
     },
     {
@@ -100,7 +100,7 @@ export const Products: CollectionConfig = {
           label: 'Design studio photos',
           admin: {
             description:
-              'Design studio only: one cut-out photo (no background) of this product in this colour for each side. Upload a PNG or WebP with a transparent background.',
+              'Design studio only: one cut-out photo (no background) of this product in this colour for each side. Upload a PNG or WebP with a transparent background. Best: portrait 4:5, 1200×1500, and the SAME size for every side and colour of this product. These are never cropped: the studio takes the shape of the picture, and the print areas you draw are measured on it.',
           },
           fields: [
             { name: 'view', type: 'select', required: true, options: STUDIO_VIEWS },

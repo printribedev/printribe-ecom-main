@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import React, { useMemo, useState } from 'react'
 
 import { addToBasket } from '@/lib/quote/basket'
+import { OptImg } from '@/components/OptImg'
 
 const rupees = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN')
 
@@ -74,14 +75,14 @@ export const ProductView: React.FC<{ p: ProductViewData }> = ({ p }) => {
                   i === active ? 'ring-2 ring-ink' : ''
                 }`}
               >
-                <img src={im.url} alt="" className="h-full w-full object-cover" />
+                <OptImg src={im.url} width={256} alt="" className="h-full w-full object-cover" />
               </button>
             ))}
           </div>
         )}
         <div className="relative aspect-square flex-1 overflow-hidden rounded-xl bg-[#F3F4F6]">
           {main ? (
-            <img src={main.url} alt={main.alt || p.title} className="absolute inset-0 h-full w-full object-cover" />
+            <OptImg src={main.url} width={1080} alt={main.alt || p.title} className="absolute inset-0 h-full w-full object-cover" />
           ) : (
             <div className="absolute inset-0 grid place-items-center text-muted-foreground">Photo coming</div>
           )}

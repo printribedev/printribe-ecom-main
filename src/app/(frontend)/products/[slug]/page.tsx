@@ -7,6 +7,7 @@ import React from 'react'
 
 import { ProductView, type ProductViewData } from '@/components/Shop/ProductView'
 import type { Media, Product, ProductCategory } from '@/payload-types'
+import { OptImg } from '@/components/OptImg'
 
 export const dynamic = 'force-dynamic'
 
@@ -116,7 +117,7 @@ export default async function ProductPage({ params }: Args) {
                 <Link key={r.id} href={`/products/${r.slug}`} className="group block">
                   <div className="relative aspect-square overflow-hidden rounded-xl bg-[#F3F4F6]">
                     {img?.url ? (
-                      <img src={img.url} alt={r.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                      <OptImg src={img.url} width={640} alt={r.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
                     ) : (
                       <div className="absolute inset-0 grid place-items-center text-sm text-muted-foreground">Photo coming</div>
                     )}

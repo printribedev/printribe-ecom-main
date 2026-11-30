@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import React, { useState } from 'react'
 
+import { OptImg } from '@/components/OptImg'
 import {
   INDIAN_STATES,
   validateAddressLine1,
@@ -243,7 +244,7 @@ export const CheckoutForm: React.FC<{ s: CheckoutSummary; prefill?: Partial<Deta
         <h2 className="font-heading text-xl">Your order</h2>
         <div className="mt-4 flex gap-4">
           <div className="h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-[#F3F4F6]">
-            {s.image && <img src={s.image} alt="" className="h-full w-full object-cover" />}
+            {s.image && <OptImg src={s.image} width={256} alt="" className="h-full w-full object-cover" />}
           </div>
           <div className="min-w-0 text-[15px]">
             <div className="font-heading text-[17px] text-ink">{s.title}</div>

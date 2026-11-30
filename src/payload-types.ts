@@ -267,6 +267,9 @@ export interface Page {
 export interface Post {
   id: number;
   title: string;
+  /**
+   * Best: landscape 16:9, 1920×1080. The blog card shows it as 16:10 and the article header as a wide banner, so the edges can be trimmed. Keep the subject in the middle.
+   */
   heroImage?: (number | null) | Media;
   content: {
     root: {
@@ -504,7 +507,7 @@ export interface MerchHeroBlock {
       }[]
     | null;
   /**
-   * A video or photo of your printing floor. Leave empty to show the plain dark banner.
+   * A video or photo of your printing floor. Leave empty to show the plain dark banner. Best: landscape 16:9, 1920×1080. It fills the full width and about 90% of the screen height on desktop, so a thin strip at the top and bottom can be trimmed. Keep the main action in the middle. Phones show the middle part only. Video: MP4 under 10 MB, no sound.
    */
   background?: (number | null) | Media;
   proofStrip?:
@@ -536,6 +539,9 @@ export interface LogoStripBlock {
          * Shown if there is no logo image
          */
         name: string;
+        /**
+         * Best: a wide logo about 560×160 (3.5:1) with a transparent background (PNG or WebP). It is shown 40 px tall, at most 140 px wide, and never cropped.
+         */
         logo?: (number | null) | Media;
         url?: string | null;
         id?: string | null;
@@ -562,6 +568,9 @@ export interface CategoryTilesBlock {
         kicker?: string | null;
         title: string;
         url: string;
+        /**
+         * Best: with 2 tiles, landscape 4:3 (1600×1200). With 3 or more tiles, portrait 4:5 (1200×1500). Keep the bottom-left corner calm, because the title and links are written there.
+         */
         image?: (number | null) | Media;
         links?:
           | {
@@ -587,7 +596,7 @@ export interface StudioTeaserBlock {
   body?: string | null;
   buttonLabel?: string | null;
   /**
-   * Optional picture of the studio or a product
+   * Optional picture of the studio or a product. Best: square 1:1, 1200×1200. It is shown in a square box, so a non-square picture gets its edges trimmed.
    */
   image?: (number | null) | Media;
   id?: string | null;
@@ -675,6 +684,9 @@ export interface ReviewsBlock {
         name: string;
         role?: string | null;
         company?: string | null;
+        /**
+         * Best: square 1:1, 200×200, face in the middle. It is shown as a small circle.
+         */
         photo?: (number | null) | Media;
         id?: string | null;
       }[]
@@ -1127,7 +1139,7 @@ export interface ProductCategory {
    */
   description?: string | null;
   /**
-   * Picture for the round tile at the top of the All products page.
+   * Picture for the small tile at the top of the All products page. Best: square 1:1, 400×400. It is shown as a small rounded square, about 88 px.
    */
   image?: (number | null) | Media;
   /**
@@ -1190,7 +1202,7 @@ export interface Product {
    */
   deliveryDays?: string | null;
   /**
-   * The first picture is the main one. The second shows when someone hovers over the card.
+   * The first picture is the main one. The second shows when someone hovers over the card. Best: square 1:1, 1200×1200, JPG or WebP, with the product centred and some space around it. Every picture is shown as a square, so a non-square photo gets its edges trimmed.
    */
   images?:
     | {
@@ -1209,7 +1221,7 @@ export interface Product {
          */
         hex: string;
         /**
-         * Design studio only: one cut-out photo (no background) of this product in this colour for each side. Upload a PNG or WebP with a transparent background.
+         * Design studio only: one cut-out photo (no background) of this product in this colour for each side. Upload a PNG or WebP with a transparent background. Best: portrait 4:5, 1200×1500, and the SAME size for every side and colour of this product. These are never cropped: the studio takes the shape of the picture, and the print areas you draw are measured on it.
          */
         mockups?:
           | {
